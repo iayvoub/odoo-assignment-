@@ -1,0 +1,591 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* promise_guard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261104\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 12:31+0000\n"
+"PO-Revision-Date: 2026-12-14 12:31+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: promise_guard
+#: model:ir.module.module,description:base.module_promise_guard
+msgid ""
+"\n"
+"Promise Guard\n"
+"=============\n"
+"Sales promise delivery dates; the plant ships at a finite rate. Promise Guard\n"
+"measures the real backlog (confirmed, not yet shipped units) and the real\n"
+"service rate (units shipped per busy day) from sale.order and stock.move, and\n"
+"computes for every quotation / order the date it can realistically be\n"
+"delivered:\n"
+"\n"
+"    lead time = (backlog ahead of the order + order quantity) / service rate\n"
+"\n"
+"Each order gets a status (Safe / Tight / Overpromise) and a suggested date.\n"
+"A dashboard shows backlog, throughput, utilisation and a backtest that replays\n"
+"history to validate the model against real deliveries.\n"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_order_form_promise_guard
+msgid "<span>- see the Promise Guard tab.</span>"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_order_form_promise_guard
+msgid "<span>- slack (days):</span>"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_order_form_promise_guard
+msgid ""
+"<strong>Overpromise.</strong> <span>The plant cannot ship this order by the "
+"promised date. Realistic delivery:</span>"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_order_form_promise_guard
+msgid ""
+"<strong>Tight promise.</strong> <span>Less than the safety margin between "
+"the promised and the realistic delivery date.</span>"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "Actual"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "Average backlog L = %(value)s units"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__wip
+msgid "Backlog L (units confirmed, not shipped)"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__backtest_html
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_promise_guard_dashboard_form
+msgid "Backtest"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_promise_guard_dashboard_form
+msgid "Backtest (replayed history)"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_promise_guard_dashboard_form
+msgid ""
+"Changing a value recomputes the dashboard immediately. \"Save Parameters\" "
+"makes it the default for the order screens."
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "Check"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_promise_guard_dashboard_form
+msgid "Close"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "Confirmed"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,help:promise_guard.field_sale_order__pg_realistic_date
+msgid ""
+"Date at which the plant can realistically ship this order, given the units "
+"already ahead of it in the queue and the measured service rate."
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields.selection,name:promise_guard.selection__sale_order__pg_status__done
+msgid "Delivered"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__bt_orders
+msgid "Delivered Orders Replayed"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__display_name
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_engine__display_name
+#: model:ir.model.fields,field_description:promise_guard.field_sale_order__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_promise_guard_dashboard_form
+msgid ""
+"Each delivered order is replayed on its confirmation day using only the data"
+" that existed then (backlog, service rate) and the prediction is compared "
+"with the real shipment date."
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields.selection,name:promise_guard.selection__sale_order__pg_method__fallback
+msgid "Fallback (no shipping history)"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__fallback_days
+msgid "Fallback Lead Time (days)"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__bt_false_alarms
+msgid "False Alarms"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.module.module,summary:base.module_promise_guard
+msgid ""
+"Flags delivery dates that the plant cannot meet, using queueing theory "
+"(Little's Law)"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__id
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_engine__id
+#: model:ir.model.fields,field_description:promise_guard.field_sale_order__id
+msgid "ID"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_promise_guard_dashboard_form
+msgid "L = λ × W: average backlog = throughput × average time in system."
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__bt_caught
+msgid "Late Orders Flagged in Advance"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_promise_guard_dashboard_form
+msgid ""
+"Lead time = (units ahead + own units) / service rate. Can the plant keep the"
+" promises Sales makes?"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_promise_guard_dashboard_form
+msgid "Little's Law"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__law_html
+msgid "Little's Law Check"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_promise_guard_dashboard_form
+msgid "Live queue"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__bt_mae_model
+msgid "Mean Error - Queue Model (days)"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__bt_mae_promise
+msgid "Mean Error - Sales Promise (days)"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__window_days
+msgid "Measurement Window (days)"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_sale_order__pg_method
+msgid "Method"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "Model error"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "No fully delivered order yet: nothing to replay."
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "No open quotation or order."
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields.selection,name:promise_guard.selection__sale_order__pg_status__none
+msgid "No promise"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "Not enough completed orders."
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__risk_html
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_promise_guard_dashboard_form
+msgid "Open Orders"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__at_risk_count
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_promise_guard_dashboard_form
+msgid "Open Orders at Risk"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "Order"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__bt_late
+msgid "Orders Delivered Late"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "Orders at Risk"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid ""
+"Over %(days)s days of history (%(units)s units, completed orders only):"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields.selection,name:promise_guard.selection__sale_order__pg_status__over
+msgid "Overpromise"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "Own units"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_promise_guard_dashboard_form
+msgid "Parameters"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "Predicted"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_order_tree_promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_quotation_tree_promise_guard
+msgid "Promise"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_sale_order__pg_status
+msgid "Promise Check"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+#: model:ir.actions.act_window,name:promise_guard.action_promise_guard_dashboard
+#: model:ir.ui.menu,name:promise_guard.menu_promise_guard_dashboard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_order_form_promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_promise_guard_dashboard_form
+msgid "Promise Guard"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.module.module,shortdesc:base.module_promise_guard
+msgid "Promise Guard - Delivery Promise Realism"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model,name:promise_guard.model_promise_guard_dashboard
+msgid "Promise Guard Dashboard"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model,name:promise_guard.model_promise_guard_engine
+msgid "Promise Guard queueing engine"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_order_form_promise_guard
+msgid "Promise a Safe Date"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_order_form_promise_guard
+msgid "Promise check"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "Promised"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_order_form_promise_guard
+msgid "Promised Delivery"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,help:promise_guard.field_sale_order__pg_slack_days
+msgid ""
+"Promised date minus realistic date. Negative = the promise cannot be met."
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__queue_days
+msgid "Queue Length (days of work)"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_order_form_promise_guard
+msgid "Queue model"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields.selection,name:promise_guard.selection__sale_order__pg_method__littles_law
+msgid "Queue model (Little's Law)"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "Realistic"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_sale_order__pg_realistic_date
+msgid "Realistic Delivery"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_sale_order__pg_lead_days
+msgid "Realistic Lead Time (days)"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_order_form_promise_guard
+msgid ""
+"Realistic lead time = (units ahead in the queue + units of this order) / "
+"service rate. \"Promise a Safe Date\" sets the promise to the realistic date"
+" plus the safety margin. The service rate is measured from real shipments: "
+"units shipped per day on which the plant had work waiting."
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields.selection,name:promise_guard.selection__sale_order__pg_status__safe
+msgid "Safe"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model,name:promise_guard.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: promise_guard
+#: model_terms:ir.ui.view,arch_db:promise_guard.view_promise_guard_dashboard_form
+msgid "Save Parameters"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_sale_order__pg_service_rate
+msgid "Service Rate (units/busy day)"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__service_rate
+msgid "Service Rate μ (units/busy day)"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "Slack"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_sale_order__pg_slack_days
+msgid "Slack (days)"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "State"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/sale_order.py:0
+msgid "There is no realistic date to apply on %s."
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__throughput
+msgid "Throughput λ (units/day)"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid ""
+"Throughput λ = %(rate)s units/day, average time in system W = %(time)s days"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields.selection,name:promise_guard.selection__sale_order__pg_status__tight
+msgid "Tight"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__tight_margin_days
+msgid "Tight Margin (days)"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "Units"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_sale_order__pg_backlog_ahead
+msgid "Units Ahead in Queue"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "Units ahead"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_sale_order__pg_own_qty
+msgid "Units of this Order Left"
+msgstr ""
+
+#. module: promise_guard
+#: model:ir.model.fields,field_description:promise_guard.field_promise_guard_dashboard__utilization
+msgid "Utilisation ρ = λ/μ (%)"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "Verdict"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "d"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "id"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "late - flagged in advance"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "late - missed"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "on time"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "on time - false alarm"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "warm-up (no history yet)"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "λ × W = %(value)s units (gap with L: %(gap)s %%)"
+msgstr ""
+
+#. module: promise_guard
+#. odoo-python
+#: code:addons/promise_guard/models/promise_dashboard.py:0
+msgid "μ at the time"
+msgstr ""
