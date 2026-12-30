@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_promise_guard_dashboard_form" model="ir.ui.view">
+        <field name="name">promise.guard.dashboard.form</field>
+        <field name="model">promise.guard.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Promise Guard">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Promise Guard</h1>
+                        <p class="text-muted">Lead time = (units ahead + own units) / service rate. Can the plant keep the promises Sales makes?</p>
+                    </div>
+                    <group>
+                        <group string="Live queue">
+                            <field name="wip"/>
+                            <field name="throughput"/>
+                            <field name="service_rate"/>
+                            <field name="utilization" decoration-danger="utilization &gt;= 85"
+                                   decoration-warning="utilization &gt;= 70 and utilization &lt; 85"
+                                   decoration-success="utilization &lt; 70"/>
+                            <field name="queue_days"/>
+                            <field name="at_risk_count" decoration-danger="at_risk_count &gt; 0"/>
+                        </group>
+                        <group string="Backtest (replayed history)">
+                            <field name="bt_orders"/>
+                            <field name="bt_mae_model" decoration-success="bt_mae_model &lt; bt_mae_promise"/>
+                            <field name="bt_mae_promise"/>
+                            <field name="bt_late"/>
+                            <field name="bt_caught" decoration-success="bt_caught == bt_late and bt_late &gt; 0"/>
+                            <field name="bt_false_alarms"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Open Orders" name="open_orders">
+                            <field name="risk_html" nolabel="1" readonly="1"/>
+                        </page>
+                        <page string="Backtest" name="backtest">
+                            <p class="text-muted">Each delivered order is replayed on its confirmation day using only the data that existed then (backlog, service rate) and the prediction is compared with the real shipment date.</p>
+                            <field name="backtest_html" nolabel="1" readonly="1"/>
+                        </page>
+                        <page string="Little's Law" name="law">
+                            <p class="text-muted">L = λ × W: average backlog = throughput × average time in system.</p>
+                            <field name="law_html" nolabel="1" readonly="1"/>
+                        </page>
+                        <page string="Parameters" name="parameters">
+                            <group>
+                                <field name="window_days"/>
+                                <field name="tight_margin_days"/>
+                                <field name="fallback_days"/>
+                            </group>
+                            <p class="text-muted">Changing a value recomputes the dashboard immediately. "Save Parameters" makes it the default for the order screens.</p>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button name="action_open_at_risk" type="object" string="Open Orders at Risk" class="btn-primary"/>
+                    <button name="action_save_parameters" type="object" string="Save Parameters" class="btn-secondary"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_promise_guard_dashboard" model="ir.actions.act_window">
+        <field name="name">Promise Guard</field>
+        <field name="res_model">promise.guard.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_promise_guard_dashboard"
+              name="Promise Guard"
+              parent="sale.menu_sale_report"
+              action="action_promise_guard_dashboard"
+              sequence="90"/>
+</odoo>

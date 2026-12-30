@@ -26,6 +26,7 @@ history to validate the model against real deliveries.
         'security/ir.model.access.csv',
         'data/promise_guard_params.xml',
         'views/sale_order_views.xml',
+        'views/promise_dashboard_views.xml',
     ],
     'installable': True,
     'application': False,
