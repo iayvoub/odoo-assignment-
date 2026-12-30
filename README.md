@@ -46,6 +46,7 @@ bpmn/promise_guard.bpmn   BPMN 2.0 diagram (bpmn/generate_bpmn.py regenerates it
 seed/seed_data.py         demo data: 3 products, 2 customers, 16 delivered + 2 open orders, 1 quotation
 tests/test_queue_math.py  unit tests for the algorithm
 odoo.conf                 configuration used by the launch command below
+report/Promise_Guard_Report.pdf  project report
 ```
 
 ## Setup (Windows, Odoo 17 Community)
