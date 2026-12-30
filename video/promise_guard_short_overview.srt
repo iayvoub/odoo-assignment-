@@ -1,0 +1,291 @@
+1
+00:00:00,500 --> 00:00:03,076
+Hi. For our ERP lab we built an Odoo 17
+
+2
+00:00:03,126 --> 00:00:04,893
+module called Promise Guard
+
+3
+00:00:04,943 --> 00:00:06,981
+and I'll show you what it does.
+
+4
+00:00:08,231 --> 00:00:09,313
+In a lot of plants
+
+5
+00:00:09,363 --> 00:00:11,830
+sales promises seven days on every order
+
+6
+00:00:11,880 --> 00:00:13,088
+mostly out of habit.
+
+7
+00:00:13,138 --> 00:00:15,353
+But our plant ships about one unit a
+
+8
+00:00:15,403 --> 00:00:17,492
+day and already has orders waiting
+
+9
+00:00:17,542 --> 00:00:20,197
+so some of those dates were never possible.
+
+10
+00:00:21,447 --> 00:00:23,776
+We drew the process in BPMN first.
+
+11
+00:00:23,826 --> 00:00:25,946
+The top pool is the normal flow
+
+12
+00:00:25,996 --> 00:00:28,605
+where sales makes a quote, confirms it
+
+13
+00:00:28,655 --> 00:00:30,495
+and the warehouse ships it.
+
+14
+00:00:30,545 --> 00:00:31,685
+Before confirming
+
+15
+00:00:31,735 --> 00:00:34,484
+sales asks our module to check the date.
+
+16
+00:00:35,734 --> 00:00:38,174
+The bottom pool is the module itself.
+
+17
+00:00:38,224 --> 00:00:41,068
+It looks at the queue and at past shipments
+
+18
+00:00:41,118 --> 00:00:44,365
+works out a realistic lead time, and answers safe
+
+19
+00:00:44,415 --> 00:00:45,846
+tight, or overpromise.
+
+20
+00:00:47,096 --> 00:00:48,898
+For the setup we used Odoo 17
+
+21
+00:00:48,948 --> 00:00:50,240
+Community on Windows.
+
+22
+00:00:50,290 --> 00:00:51,965
+When you install the module
+
+23
+00:00:52,015 --> 00:00:54,647
+Sales and Inventory get installed with it.
+
+24
+00:00:55,897 --> 00:00:58,474
+Our seed script adds products, customers
+
+25
+00:00:58,524 --> 00:01:01,625
+and sixteen orders that were actually delivered.
+
+26
+00:01:01,675 --> 00:01:04,251
+Sales promised seven days on all of them
+
+27
+00:01:04,301 --> 00:01:05,696
+and five arrived late.
+
+28
+00:01:06,946 --> 00:01:09,139
+We kept all the maths in one plain
+
+29
+00:01:09,189 --> 00:01:11,250
+Python file with no Odoo imports
+
+30
+00:01:11,300 --> 00:01:13,296
+so we could test it on its own.
+
+31
+00:01:14,546 --> 00:01:17,269
+The part we're proudest of is the service rate.
+
+32
+00:01:17,319 --> 00:01:19,039
+We divide units shipped by the
+
+33
+00:01:19,089 --> 00:01:20,927
+days the plant was actually busy
+
+34
+00:01:20,977 --> 00:01:22,815
+because counting idle days makes
+
+35
+00:01:22,865 --> 00:01:24,762
+the plant look slower than it is.
+
+36
+00:01:26,012 --> 00:01:27,784
+Then the lead time is just the
+
+37
+00:01:27,834 --> 00:01:29,728
+units ahead of you plus your own
+
+38
+00:01:29,778 --> 00:01:31,003
+divided by that rate.
+
+39
+00:01:32,253 --> 00:01:34,299
+We wrote twelve unit tests for it
+
+40
+00:01:34,349 --> 00:01:35,442
+and they all pass.
+
+41
+00:01:36,692 --> 00:01:37,800
+Now the live demo.
+
+42
+00:01:37,850 --> 00:01:39,858
+Order eighteen has a red banner.
+
+43
+00:01:39,908 --> 00:01:42,045
+It needs about six and a half days
+
+44
+00:01:42,095 --> 00:01:44,296
+but it was promised in under three.
+
+45
+00:01:45,546 --> 00:01:47,150
+Let's make a new quotation.
+
+46
+00:01:47,200 --> 00:01:49,967
+I'll pick a customer, add two butterfly valves
+
+47
+00:01:50,017 --> 00:01:53,030
+and promise delivery in seven days, the usual way.
+
+48
+00:01:53,080 --> 00:01:55,480
+Promise Guard marks it as an overpromise
+
+49
+00:01:55,530 --> 00:01:57,195
+because with the queue ahead
+
+50
+00:01:57,245 --> 00:01:59,890
+the plant needs about eight and a half days.
+
+51
+00:02:01,140 --> 00:02:03,074
+If I change the quantity to ten
+
+52
+00:02:03,124 --> 00:02:05,634
+the realistic date updates straight away
+
+53
+00:02:05,684 --> 00:02:07,490
+before I even save the order.
+
+54
+00:02:08,740 --> 00:02:10,212
+Clicking promise a safe
+
+55
+00:02:10,262 --> 00:02:11,932
+date adds a two day margin
+
+56
+00:02:11,982 --> 00:02:13,653
+and the status turns safe.
+
+57
+00:02:14,903 --> 00:02:17,542
+The dashboard shows eleven units waiting
+
+58
+00:02:17,592 --> 00:02:20,030
+and about ninety percent utilisation.
+
+59
+00:02:20,080 --> 00:02:20,836
+At that load
+
+60
+00:02:20,886 --> 00:02:23,526
+a fixed seven day promise keeps failing.
+
+61
+00:02:24,776 --> 00:02:28,148
+To validate it, we replayed the sixteen old orders
+
+62
+00:02:28,198 --> 00:02:30,474
+on the day each one was confirmed.
+
+63
+00:02:30,524 --> 00:02:33,554
+Our estimate was off by half a day on average
+
+64
+00:02:33,604 --> 00:02:36,018
+and the fixed promise by almost two.
+
+65
+00:02:36,068 --> 00:02:38,140
+It flagged all five late orders
+
+66
+00:02:38,190 --> 00:02:39,851
+and gave no false alarms.
+
+67
+00:02:41,101 --> 00:02:43,398
+Little's law also holds on our data
+
+68
+00:02:43,448 --> 00:02:46,484
+with four point three two units on both sides.
+
+69
+00:02:47,734 --> 00:02:49,064
+It does have limits.
+
+70
+00:02:49,114 --> 00:02:51,342
+It models one queue, counts units
+
+71
+00:02:51,392 --> 00:02:52,723
+and ignores returns.
+
+72
+00:02:52,773 --> 00:02:55,760
+Next we'd like one queue per product family.
+
+73
+00:02:55,810 --> 00:02:57,140
+Thanks for watching.

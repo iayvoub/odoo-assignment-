@@ -7,11 +7,6 @@ __pycache__/
 odoo-data/
 filestore/
 
-# demo video (submitted separately)
-video/
-*.mp4
-*.srt
-
 # editors and OS
 .vscode/
 .idea/

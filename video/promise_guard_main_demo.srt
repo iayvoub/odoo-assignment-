@@ -1,0 +1,351 @@
+1
+00:00:00,500 --> 00:00:04,551
+In most plants, sales promises delivery dates out of habit:
+
+2
+00:00:04,601 --> 00:00:06,010
+seven days, as usual.
+
+3
+00:00:06,060 --> 00:00:11,015
+But the plant ships at a finite rate, and it already has orders waiting.
+
+4
+00:00:11,065 --> 00:00:19,911
+When demand grows, those promises quietly become impossible, and nobody notices until customers start calling about late orders.
+
+5
+00:00:23,604 --> 00:00:25,362
+Promise Guard fixes that.
+
+6
+00:00:25,412 --> 00:00:39,539
+It treats order fulfilment as a queue, and applies queueing theory to data Odoo already stores, sales orders and stock moves, to tell you, before you promise, whether a delivery date is realistic.
+
+7
+00:00:39,589 --> 00:00:44,530
+Here in the quotation list, every order now carries a promise status.
+
+8
+00:00:45,780 --> 00:00:49,786
+Let's start with the process, modelled in BPMN two point zero.
+
+9
+00:00:49,836 --> 00:00:51,094
+There are two pools.
+
+10
+00:00:51,144 --> 00:00:56,916
+The top one is the normal order to delivery flow, with a sales lane and a warehouse lane.
+
+11
+00:00:56,966 --> 00:01:01,691
+The bottom one is the Promise Guard engine, with its own validation lane.
+
+12
+00:01:02,941 --> 00:01:07,397
+Sales creates a quotation and sends a promise check to the engine.
+
+13
+00:01:07,447 --> 00:01:18,936
+When the answer comes back, the gateway, promise achievable, either keeps the quotation as it is, when the status is safe or tight, or replaces the date with a safe one.
+
+14
+00:01:18,986 --> 00:01:27,812
+The order is then confirmed, and the warehouse picks and validates the delivery, which writes a done stock move into the database.
+
+15
+00:01:29,062 --> 00:01:31,258
+The engine starts on that message.
+
+16
+00:01:31,308 --> 00:01:35,486
+It reads a snapshot of confirmed demand and completed shipments.
+
+17
+00:01:35,536 --> 00:01:41,498
+If there were no shipments in the measurement window, it falls back to a default lead time.
+
+18
+00:01:41,548 --> 00:01:46,387
+Otherwise it measures the service rate and computes a realistic lead time.
+
+19
+00:01:46,437 --> 00:01:50,880
+Comparing the slack with a safety margin gives one of three answers:
+
+20
+00:01:50,930 --> 00:01:55,108
+safe, tight, or overpromise, and that answer goes back to sales.
+
+21
+00:01:56,358 --> 00:02:03,318
+In the validation lane, a manager opens the dashboard, which replays the history and measures the error.
+
+22
+00:02:03,368 --> 00:02:09,250
+If the model beats the existing promises, the realistic dates become the promise policy.
+
+23
+00:02:09,300 --> 00:02:13,362
+If not, the parameters are tuned and the backtest runs again.
+
+24
+00:02:13,412 --> 00:02:15,654
+The database links both processes:
+
+25
+00:02:15,704 --> 00:02:21,046
+every delivery the warehouse validates becomes input for the next promise check.
+
+26
+00:02:22,296 --> 00:02:23,962
+Now the configuration.
+
+27
+00:02:24,012 --> 00:02:28,955
+This is Odoo seventeen Community, running on premise on Windows.
+
+28
+00:02:29,005 --> 00:02:39,330
+The module depends on sale management and sale stock, so installing it brings in the two mandatory applications, Sales and Inventory.
+
+29
+00:02:40,580 --> 00:02:51,580
+The seed script creates three stocked products, a hydraulic pump, a butterfly valve and a five point five kilowatt motor, plus two customers.
+
+30
+00:02:51,630 --> 00:03:05,294
+It then creates sixteen historical orders that were confirmed and actually delivered through validated pickings, two orders still waiting in the queue, and one open quotation.
+
+31
+00:03:05,344 --> 00:03:15,717
+The history comes from a plant shipping about one unit a day while demand grows, and sales promised seven days on every single order.
+
+32
+00:03:16,967 --> 00:03:17,958
+On to the code.
+
+33
+00:03:18,008 --> 00:03:27,329
+The manifest declares the dependencies on sale management and sale stock, then the access rights, the default parameters and the views.
+
+34
+00:03:27,379 --> 00:03:36,561
+The heart of the module is queue math, a pure Python file with no Odoo import at all, so every formula can be unit tested on its own.
+
+35
+00:03:37,811 --> 00:03:43,242
+Backlog returns the units confirmed but not yet shipped, at any instant.
+
+36
+00:03:43,292 --> 00:03:45,222
+That is L in Little's law.
+
+37
+00:03:45,272 --> 00:03:48,724
+Busy days performs an exact sweep over events:
+
+38
+00:03:48,774 --> 00:03:54,890
+plus the quantity when an order is confirmed, minus the quantity when units ship.
+
+39
+00:03:54,940 --> 00:03:59,077
+It measures exactly how long the backlog was not empty.
+
+40
+00:04:00,327 --> 00:04:04,422
+Service rate divides the units shipped by those busy days.
+
+41
+00:04:04,472 --> 00:04:05,208
+That is mu.
+
+42
+00:04:05,258 --> 00:04:08,781
+Why not simply use the average throughput, lambda?
+
+43
+00:04:08,831 --> 00:04:16,498
+Because lambda also counts the days the plant sat idle, so it underestimates how fast a queue really drains.
+
+44
+00:04:16,548 --> 00:04:20,000
+The ratio lambda over mu is the utilisation, rho.
+
+45
+00:04:21,250 --> 00:04:23,404
+Estimate then gives the lead time:
+
+46
+00:04:23,454 --> 00:04:31,834
+the units ahead in the queue, minus the work already done on the order at the head, plus the order's own units, all divided by mu.
+
+47
+00:04:31,884 --> 00:04:41,497
+And backtest replays every delivered order on the day it was confirmed, using only the data that existed at that moment, so the validation is honest.
+
+48
+00:04:42,747 --> 00:04:49,173
+The engine model turns sale order lines and done stock moves into plain tuples for that library.
+
+49
+00:04:49,223 --> 00:05:00,439
+On the sale order, the promise fields are computed and deliberately not stored, because an order's realistic date depends on every other order and on the current time.
+
+50
+00:05:00,489 --> 00:05:08,871
+Finally, the views extend the order form with a banner and a tab, add a status column to the lists, and define the dashboard.
+
+51
+00:05:10,121 --> 00:05:13,833
+Twelve unit tests cover the core math, and they all pass.
+
+52
+00:05:15,083 --> 00:05:16,611
+Time for the live demo.
+
+53
+00:05:16,661 --> 00:05:20,729
+In the quotation list, the historical orders show delivered.
+
+54
+00:05:20,779 --> 00:05:27,180
+Order seventeen is safe, but order eighteen and the open quotation are flagged as overpromise.
+
+55
+00:05:28,430 --> 00:05:30,260
+Let's open order eighteen.
+
+56
+00:05:30,310 --> 00:05:35,034
+The red banner says the plant cannot ship it by the promised date.
+
+57
+00:05:35,084 --> 00:05:44,508
+In the Promise Guard tab, we see the work queued ahead of it, its own six units, and a service rate of about one unit per busy day.
+
+58
+00:05:44,558 --> 00:05:53,910
+That gives a realistic lead time of about six and a half days, against a promise due in less than three, so the slack is negative:
+
+59
+00:05:53,960 --> 00:05:55,573
+almost four days short.
+
+60
+00:05:56,823 --> 00:05:58,642
+Now a new quotation, live.
+
+61
+00:05:58,692 --> 00:06:05,400
+I pick a customer, add two butterfly valves, and promise delivery in seven days, out of habit.
+
+62
+00:06:05,450 --> 00:06:08,204
+The Promise Guard tab says overpromise:
+
+63
+00:06:08,254 --> 00:06:14,746
+with the orders already confirmed ahead of us, the plant needs about eight and a half days.
+
+64
+00:06:15,996 --> 00:06:22,764
+If I change the quantity to ten, watch the realistic date move, instantly, without even saving.
+
+65
+00:06:24,014 --> 00:06:32,558
+One click on promise a safe date sets the promise to the realistic date plus a two day safety margin, and the status turns safe.
+
+66
+00:06:33,808 --> 00:06:37,341
+Here is the dashboard, under sales reporting.
+
+67
+00:06:37,391 --> 00:06:41,083
+The live queue shows a backlog of eleven units.
+
+68
+00:06:41,133 --> 00:06:50,320
+Throughput, lambda, is about zero point nine one units a day, and the service rate, mu, about one unit per busy day.
+
+69
+00:06:50,370 --> 00:06:57,327
+So utilisation is about ninety percent, with roughly eleven days of work already queued.
+
+70
+00:06:57,377 --> 00:07:01,786
+At ninety percent utilisation, any fixed promise breaks.
+
+71
+00:07:01,836 --> 00:07:05,131
+That is the classic queueing hockey stick.
+
+72
+00:07:06,381 --> 00:07:09,452
+Now the validation against historical data.
+
+73
+00:07:09,502 --> 00:07:13,371
+The backtest tab replays all sixteen delivered orders.
+
+74
+00:07:13,421 --> 00:07:16,637
+Every order that actually shipped late shows:
+
+75
+00:07:16,687 --> 00:07:18,452
+late, flagged in advance.
+
+76
+00:07:19,702 --> 00:07:28,105
+The mean error is zero point five two days for the model, against one point seven five days for the seven day promises.
+
+77
+00:07:28,155 --> 00:07:33,575
+Five out of five late orders were flagged in advance, with zero false alarms.
+
+78
+00:07:34,825 --> 00:07:36,641
+And the Little's law tab:
+
+79
+00:07:36,691 --> 00:07:43,731
+L equals four point three two units, and lambda times W also equals four point three two units.
+
+80
+00:07:43,781 --> 00:07:46,791
+Little's law holds on our real Odoo data.
+
+81
+00:07:48,041 --> 00:07:56,756
+In the parameters tab, I can shorten the measurement window from forty five days to twenty, and every indicator recomputes live.
+
+82
+00:07:56,806 --> 00:08:02,097
+Finally, open orders at risk jumps straight to the orders that need attention.
+
+83
+00:08:03,347 --> 00:08:04,037
+To sum up:
+
+84
+00:08:04,087 --> 00:08:19,643
+one law of operations, plus measuring the service rate on busy time instead of calendar time, turns data Odoo already stores into a promise checker that caught every late order in the history before it happened.
+
+85
+00:08:19,693 --> 00:08:20,457
+Its limits:
+
+86
+00:08:20,507 --> 00:08:27,262
+it models a single first in, first out queue measured in units, and returns are not counted.
+
+87
+00:08:27,312 --> 00:08:34,510
+Next steps would be one queue per product family or per work center, using manufacturing routings.
+
+88
+00:08:34,560 --> 00:08:36,211
+Thank you for watching.
